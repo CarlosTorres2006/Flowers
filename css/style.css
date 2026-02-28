@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,500;1,900&display=swap');
+*{
+    font-family: 'Poppins', cursive;
+}
+
+body{
+    color: azure;
+    width: 100%;
+    min-height: 100vh;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background-color: black;
+}
+
+/* BOTÓN */
+.botones{
+    padding: 9px;
+    border-radius: 80px;
+    background-color: transparent;
+    border: none;
+}
+
+.botones a{
+    background-color: #0a2be9;
+    padding: 12px 16px;
+    border-radius: 80px;
+    -webkit-border-radius: 80px;
+    -moz-border-radius: 80px;
+    -ms-border-radius: 80px;
+    -o-border-radius: 80px;
+    display: inline-block;
+
+    cursor: pointer;
+    transition: transform .25s ease, box-shadow .25s ease, background-color .25s ease;
+    box-shadow: 0 0 14px rgba(255, 120, 170, 0.12);
+}
+
+.botones a:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 0 18px rgba(255, 120, 170, 0.22), 0 0 40px rgba(255, 90, 150, 0.12);
+}
+
+.botones a:active{
+    transform: translateY(0px) scale(0.98);
+}
+
+.botones a:focus{
+    background-color: rgb(50, 194, 194);
+}
+
+/* TEXTO PRINCIPAL */
+.greetings{
+    font-size: 6rem;
+    font-weight: 900;
+    letter-spacing: 0.06em;
+    text-align: center;
+    margin-bottom: 10px;
+}
+
+/* Animación elegante y romántica */
+.greetings > span{
+    display: inline-block;
+    opacity: .28;
+    color: rgba(255, 255, 255, 0.55);
+    text-shadow: 0 0 5px rgba(255, 200, 220, 0.08);
+    animation: romanticSpotlight 3.2s ease-in-out infinite;
+    transform: translateY(0);
+}
+
+/* Los espacios NO animan */
+.greetings > span.space{
+    animation: none !important;
+    text-shadow: none !important;
+    opacity: 0 !important;
+    transform: none !important;
+}
+
+/* Keyframes románticos */
+@keyframes romanticSpotlight{
+    0%, 100%{
+        opacity: .28;
+        color: rgba(255, 255, 255, 0.55);
+        text-shadow: 0 0 5px rgba(255, 200, 220, 0.08);
+        transform: translateY(0);
+    }
+    45%{
+        opacity: 1;
+        color: #fff;
+        text-shadow:
+          0 0 10px rgba(255, 170, 200, 0.35),
+          0 0 26px rgba(255, 120, 170, 0.22),
+          0 0 55px rgba(255, 90, 150, 0.16);
+        transform: translateY(-4px);
+    }
+}
+
+/* Delays (11 spans: Para + espacio + Byles) */
+.greetings > span:nth-child(2){  animation-delay: .22s; }
+.greetings > span:nth-child(3){  animation-delay: .44s; }
+.greetings > span:nth-child(4){  animation-delay: .66s; }
+.greetings > span:nth-child(5){  animation-delay: .88s; }
+.greetings > span:nth-child(6){  animation-delay: 1.10s; }
+.greetings > span:nth-child(7){  animation-delay: 1.32s; }
+.greetings > span:nth-child(8){  animation-delay: 1.54s; }
+.greetings > span:nth-child(9){  animation-delay: 1.76s; }
+.greetings > span:nth-child(10){ animation-delay: 1.98s; }
+.greetings > span:nth-child(11){ animation-delay: 2.20s; }
+
+/* SUBTEXTO "Love you ❤️" */
+.description{
+    font-size: 2.2rem;
+    margin-bottom: 22px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    animation: softBreath 3.6s ease-in-out infinite;
+}
+
+@keyframes softBreath{
+    0%, 100%{
+        opacity: .92;
+        transform: translateY(0);
+    }
+    50%{
+        opacity: 1;
+        transform: translateY(-1px);
+    }
+}
+
+/* Corazón en "Love you ❤️" */
+.heart-inline{
+    display: inline-block;
+    transform: translateY(2px);
+    filter: drop-shadow(0 0 10px rgba(255, 120, 170, 0.20));
+
+    animation: tinyBeat 1.8s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes tinyBeat{
+    0%, 100%{
+        transform: translateY(2px) scale(1);
+        filter: drop-shadow(0 0 10px rgba(255, 120, 170, 0.20));
+    }
+    50%{
+        transform: translateY(2px) scale(1.06);
+        filter: drop-shadow(0 0 16px rgba(255, 120, 170, 0.28));
+    }
+}
+
+/* LINK DEL BOTÓN (por si aplica a otros anchors) */
+.button a{
+    text-decoration: none;
+    font-size: 1.15rem;
+    color: #111;
+}
+
+/* RESPONSIVE */
+@media screen and (max-width:574px){
+    .greetings{
+        display: block;
+        font-size: 4rem;
+        font-weight: 800;
+        text-align: center;
+    }
+
+    .description{
+        font-size: 1.9rem;
+        text-align: center;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+    
+    .button a{
+        font-size: 1.05rem;
+    }
+}
